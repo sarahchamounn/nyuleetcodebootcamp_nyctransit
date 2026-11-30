@@ -1,0 +1,66 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NYC Transit Live</title>
+  <meta name="description" content="Real-time NYC subway status, arrivals, accessibility and alerts in one place.">
+  <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="/config.js"></script>
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script type="module" src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/status" aria-label="NYC Transit Live home">
+      <span class="brand-mark" aria-hidden="true">●</span>
+      <span class="brand-name">NYC Transit Live</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/status" data-tab="status" data-i18n="nav.status">Status</a>
+      <a href="#/map" data-tab="map" data-i18n="nav.map">Map</a>
+      <a href="#/station" data-tab="station" data-i18n="nav.station">Stations</a>
+      <a href="#/trip" data-tab="trip" data-i18n="nav.trip">Trip planner</a>
+      <a href="#/access" data-tab="access" data-i18n="nav.access">Accessibility</a>
+      <a href="#/bus" data-tab="bus" data-i18n="nav.bus">Bus</a>
+      <a href="#/me" data-tab="me" data-i18n="nav.me">My trips</a>
+    </nav>
+    <div class="topbar-actions">
+      <label class="visually-hidden" for="lang-select" data-i18n="lang.label">Language</label>
+      <select id="lang-select" class="lang-select">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="zh">中文</option>
+      </select>
+      <a href="#/me" class="bell" id="bell" aria-live="polite" hidden>
+        <span aria-hidden="true">🔔</span><span class="bell-count" id="bell-count">0</span>
+      </a>
+      <button class="btn btn-small" id="auth-button" type="button" data-i18n="auth.signIn">Sign in</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <span data-i18n="footer.data">Data: MTA open data feeds. Not an official MTA app.</span>
+    <span id="freshness"></span>
+  </footer>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <dialog id="dev-login" class="dialog">
+    <form method="dialog" id="dev-login-form">
+      <h2 data-i18n="auth.devTitle">Sign in (development)</h2>
+      <p class="muted" data-i18n="auth.devHelp">Firebase isn't configured on this server, so you can sign in with any name for testing.</p>
+      <label for="dev-name" data-i18n="auth.name">Name</label>
+      <input id="dev-name" name="name" required maxlength="40" autocomplete="nickname">
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate data-i18n="common.cancel">Cancel</button>
+        <button class="btn" value="ok" data-i18n="auth.signIn">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+db.sqlite3
+data/*.zip
+data/static_gtfs/
+firebase-service-account*.json
+.DS_Store
+.idea/
+.vscode/
+staticfiles/

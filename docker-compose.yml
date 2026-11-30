@@ -1,0 +1,39 @@
+# Full stack on one machine: PostgreSQL + web (API and frontend) + feed poller.
+#   cp .env.example .env   # set DJANGO_SECRET_KEY, and DJANGO_DEBUG=False
+#   docker compose up --build
+#   docker compose run --rm web python manage.py load_gtfs_static   # first run only
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: transit
+      POSTGRES_USER: transit
+      POSTGRES_PASSWORD: transit
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transit"]
+      interval: 5s
+      retries: 10
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://transit:transit@db:5432/transit
+      DJANGO_SECURE_SSL_REDIRECT: "False"   # no HTTPS locally
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+
+  poller:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://transit:transit@db:5432/transit
+    command: python manage.py poll_feeds
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:
